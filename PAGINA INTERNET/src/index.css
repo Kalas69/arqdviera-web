@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900&family=Manrope:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-signature: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --gold: #c6a15b;
+  --gold-light: #f0d18a;
+  --ink: #080806;
+  --cream: #f6f0e6;
+  font-family: var(--font-body);
+  font-synthesis-weight: none;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 16% 0%, rgba(198, 161, 91, 0.11), transparent 34rem),
+    #080806;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-variant-ligatures: common-ligatures;
+}
+
+a {
+  text-underline-offset: 0.25em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.hero-visual {
+  animation: hero-drift 22s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.brand-monogram {
+  position: relative;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1.5px solid rgba(198, 161, 91, 0.9);
+  color: var(--gold-light);
+  font-family: var(--font-signature);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  background: rgba(8, 8, 6, 0.6);
+}
+
+.brand-monogram::before {
+  position: absolute;
+  inset: 0.42rem;
+  content: "";
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  transform: rotate(45deg);
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.brand-monogram::after {
+  position: absolute;
+  inset: 0.18rem;
+  content: "";
+  border: 1px solid rgba(198, 161, 91, 0.15);
+  pointer-events: none;
+}
+
+.group:hover .brand-monogram {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(8, 8, 6, 0.9);
+  transform: scale(1.03);
+}
+
+.group:hover .brand-monogram::before {
+  transform: rotate(90deg);
+  border-color: var(--gold);
+}
+
+.brand-signature {
+  display: inline-block;
+  font-family: var(--font-signature);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-rendering: optimizeLegibility;
+}
+
+.brand-signature--nav {
+  color: var(--cream);
+  font-size: clamp(1.35rem, 2.1vw, 1.72rem);
+  line-height: 1;
+  letter-spacing: 0.025em;
+  font-weight: 700;
+}
+
+.brand-signature--hero {
+  color: #f6f0e6;
+  font-size: clamp(3.8rem, 9vw, 8rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+}
+
+.reveal-up {
+  animation: reveal-up 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-up:nth-of-type(2) {
+  animation-delay: 120ms;
+}
+
+.reveal-up:nth-of-type(3) {
+  animation-delay: 220ms;
+}
+
+.reveal-up:nth-of-type(4) {
+  animation-delay: 320ms;
+}
+
+.service-panel {
+  animation: soft-enter 500ms ease both;
+}
+
+.process-list::before {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 1px;
+  content: "";
+  background: linear-gradient(180deg, transparent, rgba(198, 161, 91, 0.82), transparent);
+  animation: line-travel 4s ease-in-out infinite;
+}
+
+.testimonial-photo {
+  animation: soft-enter 700ms ease both;
+}
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent, rgba(198, 161, 91, 0.9), transparent);
+}
+
+.luxury-surface {
+  background:
+    linear-gradient(135deg, rgba(246, 240, 230, 0.045), rgba(198, 161, 91, 0.035)),
+    rgba(17, 16, 13, 0.92);
+}
+
+.contact-form {
+  animation: soft-enter 900ms ease both;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.02) translate3d(-0.6rem, 0, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(0.8rem, -0.4rem, 0);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@keyframes line-travel {
+  0%,
+  100% {
+    transform: scaleY(0.15);
+    transform-origin: top;
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
